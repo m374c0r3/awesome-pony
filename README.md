@@ -92,8 +92,9 @@ Each article is short, focused, and includes a minimal how-to.
 
 - [Semantic Unix Pipelines](cookbook/semantic-unix-pipeline.md) — pipe text into
   Pony and chain agentic transformations with `|`.
-- [Voice-command micro-agent](cookbook/voice-micro-agent.md) — execute voice
-  transcriptions through a minimal agent loop.
+- [Voice-command micro-agent](cookbook/voice-micro-agent.md) — filter raw voice
+  transcriptions through politeness, style, expansion, clarification, weighting,
+  or structured prompt variants before execution.
 - [API mocker](cookbook/api-mocker.md) — use the scripted mock provider for
   offline tests and demos.
 
