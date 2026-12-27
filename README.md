@@ -47,8 +47,8 @@ Each article is short, focused, and includes a minimal how-to.
 
 - [Portable bundles](cookbook/portable-bundles.md) — build, distribute, extract,
   and re-package a ~100 KB self-extracting bundle.
-- [Docker-isolated swarms](cookbook/docker-swarm.md) — run isolated agent
-  instances in containers.
+- [Docker-isolated swarm with the bundle script](cookbook/docker-swarm.md) —
+  one agent per container, large fleets, per-agent limits and access controls.
 - [Initramfs and boot repair](cookbook/initramfs.md) — embed Pony in initramfs
   and diagnose boot-stage problems.
 - [OpenWrt routers](cookbook/openwrt.md) — run a tiny agent on OpenWrt and other
