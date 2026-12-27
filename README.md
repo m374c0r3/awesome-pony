@@ -16,6 +16,7 @@ self-extracting bundle.
   - [Automation and CI](#automation-and-ci)
   - [Extensions and Self-Modification](#extensions-and-self-modification)
   - [Composition and Utilities](#composition-and-utilities)
+  - [Red Teaming and Remote Operations](#red-teaming-and-remote-operations)
   - [Case Studies](#case-studies)
 - [Contributing](#contributing)
 - [License](#license)
@@ -97,6 +98,22 @@ Each article is short, focused, and includes a minimal how-to.
   or structured prompt variants before execution.
 - [API mocker](cookbook/api-mocker.md) — use the scripted mock provider for
   offline tests and demos.
+
+### Red Teaming and Remote Operations
+
+- [Autonomous agent via remote shell, persistence and smart backshell](cookbook/red-teaming.md)
+  — authorized-use overview, bootstrap, reversible persistence, resilient channel,
+  cleanup, and ten development variations.
+- [Remote-shell bootstrap](cookbook/red-teaming/remote-shell-bootstrap.md)
+- [Reversible persistence](cookbook/red-teaming/reversible-persistence.md)
+- [Smart reconnecting backshell](cookbook/red-teaming/smart-reconnecting-backshell.md)
+- [Multi-host agent swarm](cookbook/red-teaming/multi-host-agent-swarm.md)
+- [Offline/local-model failover](cookbook/red-teaming/offline-local-failover.md)
+- [Approval-gated actions](cookbook/red-teaming/approval-gated-actions.md)
+- [Payload cleanup and uninstall](cookbook/red-teaming/payload-cleanup-and-uninstall.md)
+- [Detection and purple-team checks](cookbook/red-teaming/detection-and-purple-team.md)
+- [OpenWrt remote operations](cookbook/red-teaming/openwrt-remote-operations.md)
+- [Mock-provider wargaming](cookbook/red-teaming/mock-provider-wargaming.md)
 
 ### Case Studies
 
