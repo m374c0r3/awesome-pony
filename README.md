@@ -2,19 +2,21 @@
 
 [![Awesome](https://awesome.re/badge.svg)](https://awesome.re)
 
-A curated list of **Pony** resources, features, deployment patterns, extensions,
-and case studies — for a full-featured, modular, ultra-fast, ultra-portable POSIX
-sh + AWK agent harness distributed as a ~100 KB bundle.
+A detailed cookbook and curated list for **Pony** — a full-featured, modular,
+ultra-fast, ultra-portable POSIX sh + AWK agent harness distributed as a ~100 KB
+self-extracting bundle.
 
 ## Contents
 
 - [Official](#official)
 - [Why Pony](#why-pony)
-- [Use Cases](#use-cases)
-- [Bundles and Portability](#bundles-and-portability)
-- [Extensions and Hooks](#extensions-and-hooks)
-- [Meta-Harness and Self-Modification](#meta-harness-and-self-modification)
-- [Cases](#cases)
+- [Cookbook](#cookbook)
+  - [Deployment and Embedded](#deployment-and-embedded)
+  - [Swarms and Orchestration](#swarms-and-orchestration)
+  - [Automation and CI](#automation-and-ci)
+  - [Extensions and Self-Modification](#extensions-and-self-modification)
+  - [Composition and Utilities](#composition-and-utilities)
+  - [Case Studies](#case-studies)
 - [Contributing](#contributing)
 - [License](#license)
 
@@ -29,74 +31,83 @@ sh + AWK agent harness distributed as a ~100 KB bundle.
 
 ## Why Pony
 
-- Full-featured, modular, ultra-fast, ultra-portable harness in a ~100 KB
-  self-extracting bundle with 5–10 model connectors.
-- Single POSIX shell script distribution with `tar` + `gzip` (or BusyBox
-  applets); no Node, Python, jq, or build step at runtime.
-- Portable across `dash`, `busybox ash`, `bash`, `ksh`, and `awk` variants.
-- Embeds cleanly in initramfs and isolated swarm deployments.
-- Supports external harnesses and self-modification with hot reload.
+- Full-featured, modular, ultra-fast, ultra-portable harness in a ~100 KB bundle
+  with 5–10 model connectors.
+- POSIX sh + AWK runtime with `tar` + `gzip` (or BusyBox applets); no Node,
+  Python, jq, or build step required.
+- Embeddable in initramfs and swarm deployments.
 - Multiple isolated instances through separate `PONY_HOME` paths.
+- Meta-harness orchestration and self-modification with hot reload.
 
-## Use Cases
+## Cookbook
 
-- Docker-isolated agent swarms.
-- Initramfs integration and boot-time troubleshooting.
-- Git hooks for automated checks and remediation.
-- OpenWrt and resource-constrained embedded routers.
-- Distributed anomaly and error monitoring.
-- Intelligent CI/CD runners with explicit limits and hooks.
-- Cognitive layer for autonomous UAVs and robots.
-- Personal Android POSIX agents.
-- Heterogeneous agent swarms.
-- Reflective execution environments.
-- Semantic Unix Pipelines through `|` composition.
-- Voice-command micro-agents.
-- Heavyweight external-harness orchestration.
-- Offline API mocking with the scripted mock provider.
-- Fast pre-install security triage for downloads and executables.
+Each article is short, focused, and includes a minimal how-to.
 
-## Bundles and Portability
+### Deployment and Embedded
 
-- `pony --bundle [file]` creates a single executable self-extracting script
-  (default `./pony`) with runtime plus current `PONY_HOME` configuration,
-  secrets, skills, extensions, and systems.
-- First run streams extraction into `$PONY_HOME`, writes `.bundle-id`, and
-  prints extracted paths verbosely; later runs execute directly.
-- Rebuilding with a new id triggers overwrite/update extraction.
-- Re-bundling from `$PONY_HOME/bin/pony --bundle` packages that same runtime
-  and `PONY_HOME` payload.
-- Use separate `PONY_HOME` directories for independent instances and swarm
-  isolation.
+- [Portable bundles](cookbook/portable-bundles.md) — build, distribute, extract,
+  and re-package a ~100 KB self-extracting bundle.
+- [Docker-isolated swarms](cookbook/docker-swarm.md) — run isolated agent
+  instances in containers.
+- [Initramfs and boot repair](cookbook/initramfs.md) — embed Pony in initramfs
+  and diagnose boot-stage problems.
+- [OpenWrt routers](cookbook/openwrt.md) — run a tiny agent on OpenWrt and other
+  embedded systems.
+- [Personal Android agent](cookbook/android-agent.md) — use Pony in an Android
+  POSIX environment.
+- [UAV and robotics cognitive layer](cookbook/uav-robotics.md) — embed Pony as a
+  compact cognitive/decision layer.
 
-## Extensions and Hooks
+### Swarms and Orchestration
 
-- Shell extensions in `$PONY_HOME/extensions/*.sh`.
-- Custom tools via `tool_register` and `tool_NAME`.
-- Hooks: `hook_init`, `hook_tool_pre`, `hook_tool_post`,
-  `hook_model_request`, `hook_model_response`, `hook_model_error`,
-  `hook_stream_phase`, `hook_stream_end`, `hook_session`,
-  `hook_background`, `hook_shutdown`.
-- Progressive-disclosure skills in `$PONY_HOME/skills`.
+- [Heterogeneous agent swarms](cookbook/heterogeneous-swarms.md) — mix Pony with
+  external harnesses and route work by capability and cost.
+- [Heavyweight harness orchestrator](cookbook/harness-orchestrator.md) —
+  delegate and monitor long-running external harnesses.
+- [Reflective execution environment](cookbook/reflective-execution.md) — audit,
+  adjust, and verify your own agent environment.
 
-## Meta-Harness and Self-Modification
+### Automation and CI
 
-- Orchestrate external harnesses (`pi`, `claude`, `codex`, `opencode`, `dsh`,
-  `omp`, `bb`) through `exec`, background jobs, and sessions.
-- Modify prompts, configuration, skills, and extensions, then hot-reload with
-  `pony` tool `action:"reload"` or `/reload`.
-- The `full` system prompt profile enables meta-harness guidance.
+- [Git hooks](cookbook/git-hooks.md) — run automated review checks on commits
+  and pushes.
+- [Intelligent CI/CD runner](cookbook/cicd-runner.md) — use bounded agent turns
+  as a context-aware CI runner.
+- [Distributed anomaly monitoring](cookbook/anomaly-monitoring.md) — inspect
+  logs and metrics across isolated instances.
+- [Pre-install security scanner](cookbook/security-scanner.md) — triage
+  downloaded installers, executables, and libraries before execution.
 
-## Cases
+### Extensions and Self-Modification
 
-- [Network-aware model switching](cases/network-aware-model-switching.md) —
-  high-level case study of an auto-created extension that selects model profiles
-  from the active network environment without personal configuration details.
+- [Extensions and hooks](cookbook/extensions.md) — register tools and react to
+  session, tool, model, and stream events.
+- [Self-modification and hot reload](cookbook/self-modification.md) — edit
+  prompts, config, skills, and extensions safely.
+- [Network-aware model switching](cases/network-aware-model-switching.md) — case
+  study of an auto-created extension: continue on a local model when the network
+  model path fails.
+
+### Composition and Utilities
+
+- [Semantic Unix Pipelines](cookbook/semantic-unix-pipeline.md) — pipe text into
+  Pony and chain agentic transformations with `|`.
+- [Voice-command micro-agent](cookbook/voice-micro-agent.md) — execute voice
+  transcriptions through a minimal agent loop.
+- [API mocker](cookbook/api-mocker.md) — use the scripted mock provider for
+  offline tests and demos.
+
+### Case Studies
+
+- [Network-aware model switching](cases/network-aware-model-switching.md) — an
+  auto-created extension that keeps work on a local model when the network model
+  becomes unavailable; personal network and host details omitted.
 
 ## Contributing
 
 Contributions are welcome. Read [CONTRIBUTING.md](CONTRIBUTING.md) before opening
-a pull request.
+a pull request. Add new recipes as separate articles and link them from the
+appropriate grouped list.
 
 ## License
 

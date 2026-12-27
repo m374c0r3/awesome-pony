@@ -2,36 +2,30 @@
 
 ## Summary
 
-An auto-created Pony extension that selects a model profile based on the active
-wireless network environment. It demonstrates Pony's extension hooks and local
-self-modification without changing core code or requiring manual model flags.
+An auto-created Pony extension that selects a model profile from the active
+wireless network environment. The original request was to keep working on a
+local model when the network-hosted model becomes unavailable.
 
 ## How it works
 
-- The extension registers a `hook_model_request` callback.
-- Before each model request, it detects the active wireless interface and reads
-  its IPv4 subnet.
-- It classifies the subnet into a local environment profile and maps that
-  profile to a configured model.
-- If the profile changed since the last request, it switches the active model
-  with `config_switch_model`.
-- Explicit CLI model selection (`-m`) takes precedence over the network rule.
-- Switch events are appended to a local state log under `PONY_DATA_DIR`.
+- Registers a `hook_model_request` callback.
+- Detects the active wireless interface and reads its IPv4 subnet.
+- Maps the subnet to a local environment profile and model profile.
+- Switches the active model with `config_switch_model` when the profile changes.
+- Preserves explicit CLI model selection (`-m`) over the network rule.
+- Appends switch events to a local state log under `PONY_DATA_DIR`.
 
-## Properties
+## Minimal how-to
 
-- No core Pony changes: the behavior is implemented entirely as a shell
-  extension using documented hooks and APIs.
-- Works automatically across network changes while preserving explicit user
-  overrides.
-- Keeps state local to the instance data directory.
-- Uses a small pre-check before switching to avoid unnecessary model changes.
+1. Install the extension under `$PONY_HOME/extensions/`.
+2. Replace the profile/subnet mapping with local configuration values.
+3. Reload Pony with `/reload` or the `pony` tool `action:"reload"`.
+4. Verify that leaving the configured network switches to the local profile and
+   that explicit `-m` still wins.
 
 ## Review notes
 
-- Hard-coded subnet and model mappings should be replaced by configuration
-  placeholders when sharing the extension publicly.
-- Network detection is local and best-effort; interfaces or `ip` output that are
-  unavailable are treated as a no-op.
-- Host-specific identifiers, addresses, and model names are intentionally omitted
-  from this description.
+- No core changes: it uses documented hooks and APIs only.
+- Network detection is a proxy for availability; a direct health check for the
+  network model is a useful next hardening step.
+- Personal network identifiers, addresses, and model names are omitted.
