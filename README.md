@@ -51,8 +51,8 @@ Each article is short, focused, and includes a minimal how-to.
   one agent per container, large fleets, per-agent limits and access controls.
 - [Initramfs and boot repair](cookbook/initramfs.md) — embed Pony in initramfs
   and diagnose boot-stage problems.
-- [OpenWrt routers](cookbook/openwrt.md) — run a tiny agent on OpenWrt and other
-  embedded systems.
+- [OpenWrt routers](cookbook/openwrt.md) — minimal embedded agent with smart
+  bypass/resilience, traffic balancing, and self-configuration workflows.
 - [Personal Android agent](cookbook/android-agent.md) — use Pony in an Android
   POSIX environment.
 - [UAV and robotics cognitive layer](cookbook/uav-robotics.md) — embed Pony as a
