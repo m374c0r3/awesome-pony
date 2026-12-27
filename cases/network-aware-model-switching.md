@@ -6,6 +6,10 @@ An auto-created Pony extension that selects a model profile from the active
 wireless network environment. The original request was to keep working on a
 local model when the network-hosted model becomes unavailable.
 
+All actions in this case were performed by Pony itself: detecting the network
+context, writing the extension, wiring the hook, reloading the configuration,
+and checking the resulting behavior. No manual code changes were needed.
+
 ## How it works
 
 - Registers a `hook_model_request` callback.
